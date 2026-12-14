@@ -4,7 +4,7 @@ End-to-end browser tests written with Playwright and TypeScript. The current pag
 
 ## Requirements
 
-- Node.js LTS (20 or newer recommended)
+- Node.js LTS (24 recommended; CI uses the latest LTS)
 - npm
 - Git, if cloning the repository
 
@@ -27,7 +27,7 @@ npx playwright install --with-deps
 
 ## Environment
 
-Create a `.env` file in the project root:
+Create a `.env` file in the project root for local runs:
 
 ```env
 BASE_URL=https://www.saucedemo.com/
@@ -87,9 +87,11 @@ The `pages` fixture creates the page objects and logs in as `standard_user` befo
 
 ## GitHub Actions
 
-The workflow is at `.github/workflows/playwright.yml`. It runs on pushes and pull requests targeting `main` or `master`. It installs dependencies and browsers, then runs `npx playwright test` on Chromium, Firefox, and WebKit. The HTML report is uploaded as a workflow artifact, including when a run fails.
+The workflow is at `.github/workflows/playwright.yml`. It is started manually from the repository's **Actions** tab using **Run workflow**. It installs dependencies and browsers, then runs `npx playwright test` on Chromium, Firefox, and WebKit. The HTML report is uploaded as a workflow artifact, including when a run fails.
 
-The workflow defines `BASE_URL` as `https://www.saucedemo.com/`. If the test target changes, update the workflow environment value too; changing the URL does not update the page objects or locators.
+For CI, add a repository variable named `BASE_URL` under **Settings → Secrets and variables → Actions → Variables**. Set its value to `https://www.saucedemo.com/`. The workflow exposes that variable to Playwright as `BASE_URL`; the local `.env` file is not committed and is not available in GitHub Actions. If the test target changes, update the variable too; changing the URL does not update the page objects or locators.
+
+The workflow uses Node 24-compatible major versions of the official checkout, setup-node, and artifact upload actions to avoid the Node.js 20 deprecation warning.
 
 To check a run, open the repository on GitHub and select **Actions**. Open a workflow run to see its test results and download the `playwright-report` artifact.
 
