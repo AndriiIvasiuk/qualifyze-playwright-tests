@@ -1,5 +1,5 @@
 import { BasePage } from "./BasePage";
-import { Locator, Page } from "@playwright/test";
+import { Locator } from "@playwright/test";
 
 export class ProductListingPage extends BasePage {
   private addToCartLocator: Locator = this.page.getByRole("button", {

@@ -1,10 +1,11 @@
-import { Locator, Page } from "@playwright/test";
+import { Locator } from "@playwright/test";
 import { BasePage } from "./BasePage";
 
 export class LoginPage extends BasePage {
   private loginButtonLocator: Locator = this.page.getByRole("button", {
     name: "Login",
   });
+  private loginErrorLocator: Locator = this.page.getByTestId("error");
 
   protected textBoxLocator(inputFieldName: string) {
     return this.page.getByRole("textbox", {
@@ -28,6 +29,10 @@ export class LoginPage extends BasePage {
   }
 
   async waitForLoginError() {
-    await this.page.getByTestId("error").waitFor({ state: "visible" });
+    await this.loginErrorLocator.waitFor({ state: "visible" });
+  }
+
+  async getLoginErrorMessage() {
+    return this.loginErrorLocator.innerText();
   }
 }

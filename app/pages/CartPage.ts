@@ -5,14 +5,6 @@ export class CartPage extends BasePage {
   private shoppingCartLocator: Locator = this.page.getByRole("button", {
     name: "Cart",
   });
-  private removeItemLocator: Locator = this.page.getByRole("button", {
-    name: "Remove",
-  });
-
-  private continueShoppingLocator: Locator = this.page.getByRole("button", {
-    name: "Continue Shopping",
-  });
-
   private checkoutLocator: Locator = this.page.getByRole("button", {
     name: "Checkout",
   });
@@ -24,14 +16,6 @@ export class CartPage extends BasePage {
 
   async openCart() {
     await this.shoppingCartLocator.click();
-  }
-
-  async removeItem(index: number = 0) {
-    await this.removeItemLocator.nth(index).click();
-  }
-
-  async continueShopping() {
-    await this.continueShoppingLocator.click();
   }
 
   async checkout() {

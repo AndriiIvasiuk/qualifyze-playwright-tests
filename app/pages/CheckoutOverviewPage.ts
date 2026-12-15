@@ -6,17 +6,12 @@ export class CheckoutOverviewPage extends BasePage {
     name: /^View details for /,
   });
   private quantitiesLocator: Locator = this.page.getByTestId("item-quantity");
-  private paymentInfoLocator: Locator =
-    this.page.getByTestId("payment-info-value");
   private shippingInfoLocator: Locator = this.page.getByTestId(
     "shipping-info-value",
   );
   private subtotalLocator: Locator = this.page.getByTestId("subtotal-label");
   private taxLocator: Locator = this.page.getByTestId("tax-label");
   private totalLocator: Locator = this.page.getByTestId("total-label");
-  private cancelLocator: Locator = this.page.getByRole("button", {
-    name: "Cancel",
-  });
   private finishLocator: Locator = this.page.getByRole("button", {
     name: "Finish",
   });
@@ -29,10 +24,6 @@ export class CheckoutOverviewPage extends BasePage {
   async getQuantities() {
     await this.quantitiesLocator.first().waitFor({ state: "visible" });
     return this.quantitiesLocator.allTextContents();
-  }
-
-  async getPaymentInformation() {
-    return this.paymentInfoLocator.innerText();
   }
 
   async getShippingInformation() {
@@ -49,10 +40,6 @@ export class CheckoutOverviewPage extends BasePage {
 
   async getTotal() {
     return this.totalLocator.innerText();
-  }
-
-  async cancelCheckout() {
-    await this.cancelLocator.click();
   }
 
   async finishCheckout() {

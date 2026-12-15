@@ -63,6 +63,7 @@ Run one test by title:
 
 ```bash
 npx playwright test -g "Login with standard_user"
+npx playwright test -g "Login shows blocked-user error"
 ```
 
 Open Playwright's interactive UI mode:
@@ -79,11 +80,11 @@ npx playwright show-report
 
 ## Tests
 
-- `login.spec.ts` verifies the user lands on the product listing after login.
+- `login.spec.ts` verifies successful login with `standard_user` and confirms `locked_out_user` sees a blocked-user error without accessing the product listing.
 - `purchase-flow.spec.ts` adds two products, checks the cart and checkout totals, and completes the purchase.
 - `product-sorting.spec.ts` checks product name and price sorting in both directions.
 
-The `pages` fixture creates the page objects and logs in as `standard_user` before each test. User credentials and supported user types are defined in `app/fixtures/users.ts`.
+The `pages` fixture creates the page objects and logs in before each test. It uses `standard_user` by default; tests can select another supported account type, such as `locked_out_user`, with `test.use({ userType: "locked_out_user" })`. Credentials and supported user types are defined in `app/fixtures/users.ts`.
 
 ## GitHub Actions
 

@@ -11,9 +11,6 @@ export class CheckoutPage extends BasePage {
   private postalCodeLocator: Locator = this.page.getByRole("textbox", {
     name: "Zip/Postal Code",
   });
-  private cancelLocator: Locator = this.page.getByRole("button", {
-    name: "Cancel",
-  });
   private continueLocator: Locator = this.page.getByRole("button", {
     name: "Continue",
   });
@@ -30,9 +27,5 @@ export class CheckoutPage extends BasePage {
 
   async continueToOverview() {
     await this.continueLocator.click();
-  }
-
-  async cancelCheckout() {
-    await this.cancelLocator.click();
   }
 }
