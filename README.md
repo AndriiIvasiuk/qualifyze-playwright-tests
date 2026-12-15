@@ -86,6 +86,40 @@ npx playwright show-report
 
 The `pages` fixture creates the page objects and logs in before each test. It uses `standard_user` by default; tests can select another supported account type, such as `locked_out_user`, with `test.use({ userType: "locked_out_user" })`. Credentials and supported user types are defined in `app/fixtures/users.ts`.
 
+## Performance and Core Web Vitals
+
+The project includes a small k6 load-test script for the `performance_glitch_user` account:
+
+```text
+k6/performance-glitch-login.js
+```
+
+The script ramps from 0 to 5 virtual users, keeps 5 users active for 30 seconds, and verifies the login response and inventory page. Run it locally when k6 is available:
+
+```bash
+k6 run k6/performance-glitch-login.js
+```
+
+To test another Sauce Demo deployment, set `BASE_URL`:
+
+```bash
+BASE_URL=https://www.saucedemo.com k6 run k6/performance-glitch-login.js
+```
+
+Core Web Vitals are measured by `tests/core-web-vitals.spec.ts` in Chromium. The test checks the inventory page after login and applies common targets:
+
+- LCP below 2500 ms
+- CLS below 0.1
+- INP below 200 ms
+
+Run the check with:
+
+```bash
+npx playwright test tests/core-web-vitals.spec.ts --project=chromium
+```
+
+The test also reports TTFB in the console for additional context.
+
 ## GitHub Actions
 
 The workflow is at `.github/workflows/playwright.yml`. It is started manually from the repository's **Actions** tab using **Run workflow**. It installs dependencies and browsers, then runs `npx playwright test` on Chromium, Firefox, and WebKit. The HTML report is uploaded as a workflow artifact, including when a run fails.
@@ -120,7 +154,8 @@ To check a run, open the repository on GitHub and select **Actions**. Open a wor
 ├── tests/
 │   ├── login.spec.ts
 │   ├── purchase-flow.spec.ts
-│   └── product-sorting.spec.ts
+│   ├── product-sorting.spec.ts
+│   └── core-web-vitals.spec.ts
 ├── utils/
 │   └── currency.ts              # Currency string-to-cents helper
 ├── .env                         # Local environment config (not committed)
@@ -130,3 +165,5 @@ To check a run, open the repository on GitHub and select **Actions**. Open a wor
 ├── playwright.config.ts         # Playwright, dotenv, browsers and reporters
 └── tsconfig.json                # TypeScript configuration and aliases
 ```
+
+The k6 scenario uses real Chromium navigation and should be run with a k6 build that includes browser support.
